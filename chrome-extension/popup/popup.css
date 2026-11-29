@@ -1,0 +1,470 @@
+/* ─────────────────────────────────────────────────────────────
+   CareerPilot AI — extension popup
+
+   Mirrors the web app's light "sand" design system (client/src/index.css)
+   so the extension reads as the same product. Token names and values are
+   kept identical to the app's :root block on purpose — if the app's palette
+   moves, the same find/replace applies here.
+   ───────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Outfit:wght@500;600;700&display=swap');
+
+:root {
+  /* Text — same scale as the app */
+  --text-primary:   #111827;
+  --text-secondary: #374151;
+  --text-muted:     #6b7280;
+  --text-faint:     #9ca3af;
+
+  /* Surfaces */
+  --card-bg:     rgba(255, 255, 255, 0.88);
+  --card-strong: rgba(255, 255, 255, 0.92);
+  --card-border: rgba(0, 0, 0, 0.07);
+  --card-shadow: 0 4px 32px rgba(0, 0, 0, 0.07);
+
+  /* Inputs */
+  --input-bg:     rgba(255, 255, 255, 0.75);
+  --input-border: rgba(0, 0, 0, 0.1);
+
+  /* Chrome */
+  --bar-bg:  rgba(245, 237, 224, 0.82);
+  --btn-dark-bg: #1f2937;
+
+  /* Accents — darkened for legibility on a light ground */
+  --blue:  #3b82f6;
+  --blue-deep: #1d4ed8;
+  --amber: #f59e0b;
+  --amber-deep: #b45309;
+  --green: #10b981;
+  --green-deep: #059669;
+  --red:   #ef4444;
+  --red-deep: #dc2626;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 380px;
+  min-height: 520px;
+  font-family: 'Sora', system-ui, -apple-system, sans-serif;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(circle at 8%  12%, rgba(251, 191, 36, 0.18), transparent 28%),
+    radial-gradient(circle at 88% 10%, rgba(59, 130, 246, 0.12), transparent 32%),
+    radial-gradient(circle at 50% 95%, rgba(20, 184, 166, 0.10), transparent 36%),
+    linear-gradient(155deg, #f5ede0 0%, #ede8df 40%, #e4ddd3 70%, #ddd6ca 100%);
+}
+
+.popup-shell { min-height: 520px; }
+
+.view {
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+}
+
+.hidden { display: none !important; }
+
+/* ── Top bar (mirrors .app-navbar) ── */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 14px 12px;
+  border-bottom: 1px solid var(--card-border);
+  background: var(--bar-bg);
+  backdrop-filter: blur(20px);
+}
+
+/* ── Brand mark (mirrors .brand-mark: amber → blue) ── */
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #f59e0b, #3b82f6);
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.25);
+  flex-shrink: 0;
+}
+
+.eyebrow {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+  color: var(--blue-deep);
+}
+
+.topbar h1 {
+  font-family: 'Outfit', 'Sora', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.topbar-copy { flex: 1; min-width: 0; }
+
+.logout-btn {
+  margin-left: auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--text-muted);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.logout-btn:hover {
+  border-color: rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.08);
+  color: var(--red-deep);
+}
+
+.content {
+  flex: 1;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── Cards (mirrors .panel-card) ── */
+.card {
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  background: var(--card-bg);
+  padding: 12px;
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(20px);
+}
+
+.card.compact { padding: 10px; }
+
+.intro-text {
+  margin: 4px 2px 2px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* ── Form (mirrors .input-field) ── */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field-label {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-top: 2px;
+}
+
+.auth-form input {
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  border-radius: 11px;
+  padding: 9px 11px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-form input::placeholder { color: var(--text-faint); }
+
+.auth-form input:focus {
+  border-color: rgba(59, 130, 246, 0.4);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* ── Buttons (mirror .btn-primary / .btn-secondary) ── */
+.primary-btn {
+  border: none;
+  background: var(--btn-dark-bg);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.primary-btn:hover:not(:disabled) {
+  background: #111827;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.primary-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Secondary action — previously only existed as inline styles on the
+   "Generate Tailored PDF" button, with no matching class in this file. */
+.secondary-btn {
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.12);
+  color: #92400e;
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.secondary-btn:hover:not(:disabled) {
+  background: rgba(245, 158, 11, 0.2);
+  transform: translateY(-1px);
+}
+
+.secondary-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  transform: none;
+}
+
+.action-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.action-btn .icon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* Keyboard focus — matches the app's blue focus ring */
+.primary-btn:focus-visible,
+.secondary-btn:focus-visible,
+.logout-btn:focus-visible,
+.chip-missing:focus-visible,
+.skills-title:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+}
+
+.error {
+  min-height: 16px;
+  color: var(--red-deep);
+  font-size: 11px;
+  text-align: center;
+}
+
+/* ── Score ── */
+.score-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.score-circle {
+  width: 116px;
+  height: 116px;
+  position: relative;
+}
+
+.score-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.score-bg {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.08);
+  stroke-width: 8;
+}
+
+.score-ring {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 339.292;
+  stroke-dashoffset: 339.292;
+  transition: stroke-dashoffset 1.3s ease-out, stroke 0.2s ease;
+}
+
+.score-value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Outfit', 'Sora', sans-serif;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.score-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-weight: 600;
+  color: var(--text-faint);
+}
+
+/* ── Section headings ── */
+.section-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  margin-bottom: 9px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--card-border);
+  color: var(--text-secondary);
+}
+
+.skills-title {
+  color: var(--blue-deep);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.skills-title::-webkit-details-marker { display: none; }
+
+.skills-badge {
+  margin-left: auto;
+  border-radius: 999px;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--blue-deep);
+  padding: 1px 7px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.matched-title { color: #065f46; }
+.missing-title { color: #991b1b; }
+
+/* ── Chips (mirror .chip variants in the app) ── */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#user-skills-chips { margin-top: 8px; }
+
+.chip {
+  border-radius: 999px;
+  border: 1px solid transparent;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.chip-user {
+  border-color: var(--card-border);
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--text-secondary);
+}
+
+.chip-matched {
+  border-color: rgba(16, 185, 129, 0.3);
+  background: rgba(16, 185, 129, 0.1);
+  color: #065f46;
+}
+
+.chip-missing {
+  border-color: rgba(239, 68, 68, 0.25);
+  background: rgba(239, 68, 68, 0.08);
+  color: #991b1b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chip-missing:hover { background: rgba(239, 68, 68, 0.16); }
+
+.chip.is-loading {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.chip.is-added {
+  border-color: rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.16);
+  color: #065f46;
+  cursor: default;
+}
+
+.empty-state {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px dashed rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.3);
+  padding: 7px 9px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ── Status bar ── */
+.status-bar {
+  border-top: 1px solid var(--card-border);
+  padding: 10px 12px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--bar-bg);
+  backdrop-filter: blur(20px);
+}
+
+/* emerald-800 rather than --green-deep: this is 11px text, so it needs the
+   4.5:1 AA threshold for small text (--green-deep only clears 3:1, which is
+   enough for the large score number but not for this). */
+.status-bar.status-success { color: #065f46; }
+.status-bar.status-error   { color: var(--red-deep); }
+.status-bar.status-warning { color: var(--amber-deep); }
+
+@media (prefers-reduced-motion: reduce) {
+  .primary-btn,
+  .secondary-btn,
+  .score-ring,
+  .chip-missing { transition: none; }
+  .primary-btn:hover:not(:disabled),
+  .secondary-btn:hover:not(:disabled) { transform: none; }
+}
