@@ -16,6 +16,7 @@
 ![license](https://img.shields.io/badge/license-MIT-orange)
 
 ### 🌐 Live Demo: [career-pilot-ai-10.vercel.app](https://career-pilot-ai-10.vercel.app/)
+### 🎬 Video Presentation: [Watch Project Presentation](https://drive.google.com/file/d/1HY84FR9rg1kseV-h1szwqlH_et14TUhh/view?usp=sharing) - https://drive.google.com/file/d/1HY84FR9rg1kseV-h1szwqlH_et14TUhh/view?usp=sharing
 
 </div>
 
